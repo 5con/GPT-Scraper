@@ -1,0 +1,62 @@
+[package]
+name = "gpt-scraper"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["GPT-Scraper Contributors"]
+description = "TUI research assistant with OpenAI Responses API, web search/fetch, and file Q&A"
+
+[dependencies]
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Async runtime
+tokio = { version = "1.39", features = ["rt-multi-thread", "macros", "signal"] }
+async-trait = "0.1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Config & serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+directories = "5.0"
+
+# CLI (reserved for later CLI subcommands; not used in initial TUI path)
+clap = { version = "4.5", features = ["derive"] }
+
+# TUI
+ratatui = "0.26"
+crossterm = "0.27"
+pulldown-cmark = "0.10"
+
+# HTTP & URL (for future tools & OpenAI client)
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+url = "2.5"
+
+# Utilities for later milestones
+regex = "1.10"
+csv = "1.3"
+meval = "0.2"
+robotstxt = "0.3"
+readability = "0.3"
+scraper = "0.19"
+http-cache-reqwest = { version = "0.13", features = ["manager-cacache"] }
+futures-util = "0.3"
+
+[lib]
+name = "gpt_scraper"
+path = "src/lib.rs"
+
+[dev-dependencies]
+insta = { version = "1.39", features = ["yaml"] }
+tempfile = "3.10"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
